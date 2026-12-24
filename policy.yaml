@@ -1,0 +1,25 @@
+# agent-door-guard policy.
+# gateway.py enforces this file. Nothing the agent reads or writes can change it.
+
+# tools: only_what_the_job_needs
+# These are the only tools the agent can see or call. Anything else, including
+# tools the server adds later, is denied by default.
+# The value is the tool's risk category. Blank means "run it without asking".
+tools:
+  read_note:
+  lookup_customer:
+  write_note: write
+  fetch_url: go_outside
+
+# human_approval: a person says yes before big actions.
+# Every call to a tool with one of these categories waits for a human "yes".
+# A category in `tools` that is missing here is a startup error, so a typo
+# can never quietly skip the approval step.
+human_approval: [write, spend, go_outside]
+
+# audit_log: every_action
+# One JSON line per call attempt, allowed or not. Relative to this file.
+audit_log: audit.jsonl
+
+# Hide emails and phone numbers from the agent and from the audit log.
+mask_pii: true
